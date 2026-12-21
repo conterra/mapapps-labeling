@@ -1,0 +1,20 @@
+{
+    "type": "FeatureCollection",
+    "features": [
+        {
+            "type": "Feature",
+            "properties": {"NAME": "Normal line A"},
+            "geometry": {"type": "LineString", "coordinates": [[6.940, 50.940], [6.960, 50.945]]}
+        },
+        {
+            "type": "Feature",
+            "properties": {"NAME": "Zero-length line"},
+            "geometry": {"type": "LineString", "coordinates": [[6.950, 50.935], [6.950, 50.935]]}
+        },
+        {
+            "type": "Feature",
+            "properties": {"NAME": "Normal line B"},
+            "geometry": {"type": "LineString", "coordinates": [[6.945, 50.930], [6.965, 50.925]]}
+        }
+    ]
+}

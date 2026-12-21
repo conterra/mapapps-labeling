@@ -1,6 +1,6 @@
 <!--
 
-    Copyright (C) 2025 con terra GmbH (info@conterra.de)
+    Copyright (C) 2022-2026 con terra GmbH (info@conterra.de)
 
     Licensed under the Apache License, Version 2.0 (the "License");
     you may not use this file except in compliance with the License.
@@ -87,6 +87,7 @@
                     <template #selection="data">
                         <draggable
                             :id="`ct-labeling-attribute-${data.index}`"
+                            :data-index="data.index"
                             :list="selectedFields"
                             v-bind="dragOptionsChips"
                             :move="move"
@@ -265,15 +266,15 @@
             },
             move: function (value) {
                 this.dragged = {
-                    from: parseInt(value.from.id),
-                    to: parseInt(value.to.id),
+                    from: parseInt(value.from.dataset.index, 10),
+                    to: parseInt(value.to.dataset.index, 10),
                     newIndex: value.draggedContext.futureIndex
                 };
             },
             change: function (value) {
                 if (value.removed) {
-                    // eslint-disable-next-line max-len
-                    this.selectedFields.splice(this.dragged.to + this.dragged.newIndex, 0, this.selectedFields[this.dragged.from]);
+                    const {from, to, newIndex} = this.dragged;
+                    this.selectedFields.splice(to + newIndex, 0, this.selectedFields[from]);
                     if (this.dragged.from < this.dragged.to) {
                         this.selectedFields.splice(this.dragged.from, 1);
                     }

@@ -16,7 +16,7 @@
         "vue": "2.7.16"
     },
     "dependencies": {
-        "vuedraggable": "2.24.0"
+        "vuedraggable": "2.24.3"
     },
     "devDependencies": {
         "@conterra/ct-mapapps-typings": "4.20.3",
