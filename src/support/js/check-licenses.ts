@@ -47,6 +47,7 @@ initChecker(
         start: cwd(),
         onlyAllow: ACCEPTED_LICENSES.join(";"),
         excludePackages: SKIP_PACKAGES.join(";"),
+        excludePrivatePackages: true,
         production: true
     },
     (error, packages) => {

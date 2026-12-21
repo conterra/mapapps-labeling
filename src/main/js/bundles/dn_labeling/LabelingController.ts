@@ -401,11 +401,10 @@ export default class LabelingController {
         }
 
         if (feature.geometry.type === "polyline" && model.showFeatureEdgeLengths) {
-            const attributeValue = this.getPolyLineLength(feature.geometry);
-            const value = attributeValue ? attributeValue : "";
-            const roundedValue = value.toFixed(2);
-            const label = `${i18n.ui.lengthPrefix}: ${roundedValue} ${i18n.ui.lengthUnitAbbreviations[model.lengthUnit]}`;
-            labelStrings.push(label);
+            const length = this.getPolyLineLength(feature.geometry);
+            const roundedValue = Number.isFinite(length) ? length.toFixed(2) : "";
+            const unit = i18n.ui.lengthUnitAbbreviations[model.lengthUnit];
+            labelStrings.push(`${i18n.ui.lengthPrefix}: ${roundedValue} ${unit}`);
         }
 
         const labelString = labelStrings.join("\n");
