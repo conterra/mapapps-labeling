@@ -443,6 +443,7 @@
                     <createApp>false</createApp>
                     <sourceDirectory>${js.build.outputPath}/apps</sourceDirectory>
                     <outputDirectory>${project.build.directory}</outputDirectory>
+                    <skipPattern>${apps.skipPattern}</skipPattern>
                 </configuration>
                 <executions>
                     <execution>
@@ -534,6 +535,8 @@
 
         <!-- the default app, replaced in the *.html files to switch app names-->
         <default.app.name>sample</default.app.name>
+
+        <apps.skipPattern>.*[/\\]dev(-[^/\\]*)?[/\\]?</apps.skipPattern>
 
         <!-- don't do this in production configuration! This allows to go any http traffic over the
         /proxy endpoint -->
@@ -837,7 +840,7 @@
                                     <!-- (optional) regex which apps should be exported. By default all in the sourceDirectory. -->
                                     <includePattern>.*</includePattern>
                                     <!-- (optional) regex which apps should not be exported. By default empty. -->
-                                    <skipPattern></skipPattern>
+                                    <skipPattern>${apps.skipPattern}</skipPattern>
                                     <!-- (optional) folder to a local bundles directory, which is used as source of bundles. The bundles need to be compressed and have a dependencies.json. -->
                                     <localBundlesDirectory>${project.build.directory}/webapp/js/bundles</localBundlesDirectory>
                                     <!-- (optional) folder with custom index.html or config.js file of the exported app. -->
